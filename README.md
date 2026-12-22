@@ -1,69 +1,31 @@
 # SQL Scenario Challenges
 
-A PostgreSQL practice repository containing 90 SQL challenges across three business scenarios.
+用 PostgreSQL 練習獨立解題、資料正確性與面試口述。輸入 **接續 SQL**，Codex 從[學習進度](doc/LEARNING_STATE.md)確認到期重測及下一題，備妥練習檔。換聊天室時可說「請讀本專案 AGENTS.md，接續 SQL」。本機尚未同步時以本機文件為準。
 
-## Scenarios
+[五個指令與協作規範](AGENTS.md) · [路線圖](doc/LEARNING_ROADMAP.md) · [能力矩陣](doc/SKILL_MATRIX.md) · [資料庫實驗](doc/DATABASE_FUNDAMENTALS.md)
 
-| Scenario | Challenges | Status |
-| --- | ---: | --- |
-| Employee Data | 30 | In Progress |
-| Coffee Shop | 30 | Not Started |
-| Ride Hailing Service | 30 | Not Started |
+## 在 VS Code 作答
 
-## SQL Topics
+1. 使用 Microsoft PostgreSQL（ms-ossdata.vscode-pgsql）。開啟 Codex 準備的 .sql 檔，確認右下角語言為 SQL，選「連線到 PostgreSQL」或 PGSQL 狀態列。若同時裝有 SQL Server 或 SQLite，請從 PostgreSQL 選單操作，避免使用錯誤的連線。
+2. 選已核對的本機伺服器及 sql_scenario_challenges，從 PostgreSQL 總管展開資料庫、結構描述、資料表和欄位，比對[員工篇定義](employee-data/README.md)。登入資訊只在本機介面輸入。若找不到目標庫，先查明執行個體，不向其他庫灌入資料。
+3. 在空白區自行作答。輸入部分名稱即可自動提示，若沒有反應，用 F1 搜尋「觸發建議」並選一般建議。傳統清單可用，避免接受會產生核心邏輯的 AI 內嵌建議。若需停用 AI，優先採工作區範圍，先確認再調整。
+4. 選取要執行的唯讀語句，使用 PostgreSQL 的 Run Query，在結果格核對欄位與筆數。儲存後說「檢查實作成果」，結束說「收工」。不需在聊天重打 SQL 或手動維護紀錄。
 
-This project covers SQL concepts including:
+## 連線驗收與排除問題
 
-- SELECT / WHERE / ORDER BY
-- Aggregate functions
-- GROUP BY / HAVING
-- INNER JOIN / LEFT JOIN
-- Subqueries
-- EXISTS / NOT EXISTS
-- Common Table Expressions (CTEs)
-- Window functions
-- Views
-- Set operations
+2026-12-22 已從 VS Code 在本機 PostgreSQL 18 確認同名庫不存在後建立專用庫。public 五表的欄位、型別、可空性、主外鍵與腳本相符，50 筆資料逐表比對通過。日常不需重跑建表或載入腳本。
 
-## Environment
+- 重開練習檔先看編輯器上方的資料庫名稱。若顯示中斷，優先選預設資料庫為 `sql_scenario_challenges` 的專用設定檔。連線設定留在 VS Code 使用者層級，不寫入專案。若顯示 postgres，按 F1 執行「PGSQL: 變更資料庫 (PostgreSQL)」，選 sql_scenario_challenges。各編輯器分別確認。可用 Shift+Enter 執行選取的唯讀查詢，從結果格核對。
+- 總管路徑為 Databases → sql_scenario_challenges → Schemas → public → Tables。新建表未出現提示時，按 F1 執行「PGSQL: 重新整理 IntelliSense 快取」。
+- 本機實測 Ctrl+Space 會切換中文輸入狀態。切到英文後直接鍵入部分名稱或別名加句點，用方向鍵與 Tab 選取。手動叫出清單可用 F1 →「觸發建議」。已驗證一般關鍵字、schema、表、欄位、別名提示及語法高亮，無須啟用 AI 內嵌建議。
 
-- PostgreSQL
-- SQL
-- Git
-- GitHub
+## 三個情境
 
-## Repository Structure
+[員工資料](employee-data/README.md)保留原始作答。咖啡廳涵蓋會員、商品、訂單明細與排班。叫車涵蓋司機、乘客、車輛、行程、付款、評價與促銷。三組各規劃 30 題。後兩組在進入該階段時才準備環境。
 
-Each scenario contains:
+查詢主題包括篩選、排序、分組、JOIN、子查詢、集合運算、CTE、視窗函數與 View。
 
-- Database schema
-- Seed data
-- Basic challenges
-- Intermediate challenges
-- Advanced challenges
-- PostgreSQL solutions
-
-## Scenarios
-
-### Employee Data
-
-Employee, department, project, assignment, and salary data.
-
-Status: In Progress
-
-### Coffee Shop
-
-Coffee shop operations including members, products, orders, order details, and staff scheduling.
-
-Status: Not Started
-
-### Ride Hailing Service
-
-Ride-hailing data including drivers, riders, vehicles, trips, payments, reviews, and promotions.
-
-Status: Not Started
-
-## Sources
+## 題庫來源
 
 The exercises in this repository are adapted from Bonnie Chou's SQL challenge series.
 
