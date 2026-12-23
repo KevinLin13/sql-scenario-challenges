@@ -1,8 +1,10 @@
 # SQL Scenario Challenges
 
-用 PostgreSQL 練習獨立解題、資料正確性與面試口述。輸入 **接續 SQL**，Codex 從[學習進度](doc/LEARNING_STATE.md)確認到期重測及下一題，備妥練習檔。換聊天室時可說「請讀本專案 AGENTS.md，接續 SQL」。本機尚未同步時以本機文件為準。
+在 Chat 輸入 **接續 SQL**。Chat 核對[學習進度](doc/LEARNING_STATE.md)與[複習表](doc/REVIEW_SCHEDULE.md)，負責選題和批改。Codex 依指令備檔、驗證與保存紀錄。較新的本機作答須保留，與 GitHub 按嘗試編號核對。
 
-[五個指令與協作規範](AGENTS.md) · [路線圖](doc/LEARNING_ROADMAP.md) · [能力矩陣](doc/SKILL_MATRIX.md) · [資料庫實驗](doc/DATABASE_FUNDAMENTALS.md)
+**求職主線固定 46 題，額外複習最多 16 次。** 主線每題最多修正兩次，未通過仍保留弱點並前進。可同步投遞履歷，兩回模擬面試後結束集中訓練。
+
+[協作規範](AGENTS.md) · [路線圖](doc/LEARNING_ROADMAP.md) · [能力矩陣](doc/SKILL_MATRIX.md) · [資料庫實驗](doc/DATABASE_FUNDAMENTALS.md)
 
 ## 在 VS Code 作答
 
@@ -21,7 +23,7 @@
 
 ## 三個情境
 
-[員工資料](employee-data/README.md)保留原始作答。咖啡廳涵蓋會員、商品、訂單明細與排班。叫車涵蓋司機、乘客、車輛、行程、付款、評價與促銷。三組各規劃 30 題。後兩組在進入該階段時才準備環境。
+[員工資料](employee-data/README.md)保留原始作答。咖啡廳涵蓋會員、商品、訂單明細與排班。叫車涵蓋司機、乘客、車輛、行程、付款、評價與促銷。三組題庫各有 30 題，員工篇歷史作答另計，咖啡廳與叫車主線各精選 10 題。後兩組在進入該階段時才準備環境。
 
 查詢主題包括篩選、排序、分組、JOIN、子查詢、集合運算、CTE、視窗函數與 View。
 
