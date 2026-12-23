@@ -17,12 +17,20 @@ hire_date  date     到職日期
 核對：若有一位 2019 年到職且年齡未知的員工，應納入嗎？
 */
 
--- 結果每一列代表什麼？
+-- 結果每一列代表什麼？ 一名員工
 
 -- 獨立作答區
-
+SELECT
+    eno,
+    ename,
+    hire_date,
+    age
+FROM public.employee
+WHERE DATE(hire_date) >= DATE("20200101") AND (age < 30 OR age IS NULL)
+ORDER BY hire_date DESC, eno DESC
 
 -- 如何驗證結果？
+-- 檢查到職日期是否有包含20200101之前的員工，年齡是否有30歲以上，若出現以上兩種其中之一，程式碼則存在錯誤。
 
 
 -- 結束
